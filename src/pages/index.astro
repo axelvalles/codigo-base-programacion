@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 const lessons = (await getCollection('lessons'))
-  .filter((lesson) => lesson.data.status === 'published' && lesson.data.number <= 5)
+  .filter((lesson) => lesson.data.status === 'published' && lesson.data.number <= 6)
   .sort((a, b) => a.data.number - b.data.number);
 ---
 
 <BaseLayout
   title="Clases de programación — Código Base"
-  description="Material de las clases 0 a 5: preparación del entorno, variables, operaciones, condicionales, ciclos, funciones y arreglos."
+  description="Material de las clases 0 a 6: preparación del entorno, variables, operaciones, condicionales, ciclos, funciones, arreglos y objetos."
 >
   <section class="shell hero">
     <div>
@@ -21,7 +21,7 @@ const lessons = (await getCollection('lessons'))
 
   <section class="shell section" id="clases" aria-labelledby="clases-title">
     <div class="section-head">
-      <div><div class="eyebrow">Contenido disponible</div><h2 id="clases-title">Clases 0 a 5</h2></div>
+      <div><div class="eyebrow">Contenido disponible</div><h2 id="clases-title">Clases 0 a 6</h2></div>
     </div>
     <div class="roadmap">
       {lessons.map((lesson) => (
